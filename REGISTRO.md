@@ -1,5 +1,14 @@
 # Registro de iteraciones
 
+## Ronda de rediseño ArcaneStack
+
+### Tarea 1 — base global
+
+- Iteración 1: remapeados los tokens globales a la paleta morada y crema, configuradas Cinzel Decorative, Cormorant Garamond e Inter con `next/font/google`, sustituida la marca SVG por `public/arcanestack-logo.png`, actualizada la cabecera y aplicado el aviso legal sobre fondo night.
+- Fallos de testing: pendientes; lint y build terminaron sin errores.
+- Correcciones: pendientes del veredicto de testing.
+- Resultado iteración 1: pendiente de testing.
+
 ## Funcionalidad 1: autenticación con Supabase
 
 ### Tarea 1 — clientes SSR y protección de rutas
@@ -182,3 +191,45 @@
 - Fallos de testing: ninguno.
 - Correcciones: no aplican en la iteracion inicial.
 - Resultado: APROBADO. Contrastes calculados: texto/superficie del boton 9,56:1; fondo/pagina 8,90:1; fondo/superficie 9,56:1; texto en hover 12,46:1; foco 7,93:1. `npm run lint` y `npm run build` finalizaron sin errores.
+
+## Ronda de rediseño ArcaneStack — correcciones Tarea 1
+
+- Iteración 2: sustituido el borde semitransparente por violet opaco (3,97:1 sobre parchment) y movidos «Entrar» / «Mis mazos» / «Cerrar sesión» a navegación client que observa la sesión, preservando el renderizado estático de `/`.
+- Fallos de testing (RECHAZADO):
+  - [Tarea 1] `app/layout.tsx:36,54,58`: los bordes no alcanzan 3:1 sobre parchment: `violet/50` da **1,85:1** y lilac da **2,22:1**. Usa un color de borde aprobado con contraste suficiente y sin reducir su opacidad.
+  - [Tarea 1] `app/layout.tsx:47-60`: «Mis mazos», «Cerrar sesión» y «Entrar» se muestran siempre. El pedido condiciona los dos primeros a que haya sesión; ajusta la cabecera sin volver dinámica `/`.
+- Correcciones: bordes opacos violet; `components/site-navigation.tsx` muestra «Mis mazos» y «Cerrar sesión» con sesión activa, y «Entrar» sin sesión. El layout raíz sigue siendo server/static.
+- Resultado iteración 2: pendiente de re-testing.
+- Verificación de develop tras corregir el JSX: `npm run lint` y `npm run build` pasan; build vuelve a mostrar `○ /`.
+
+## Ronda de rediseño ArcaneStack — Tarea 1, iteración 3
+
+- Fallos de testing (RECHAZADO):
+  - [Restricción de colores] `public/next.svg:1`, `public/file.svg:1`, `public/globe.svg:1`, `public/vercel.svg:1`, `public/window.svg:1`: quedan valores hex sueltos fuera de `app/globals.css`. El grep del proyecto los detecta; elimina esas plantillas no usadas o adapta sus colores para cumplir la restricción.
+  - Contrastes verificados: night/parchment 13,26:1; plum/parchment 6,65:1; violet/parchment 3,97:1; lilac/night 5,98:1; peach/night 10,11:1; ink-muted/parchment 6,99:1; danger/parchment 9,45:1; danger-hover/parchment 12,32:1. Los contrastes de texto cumplen 4,5:1 y el borde violeta opaco supera 3:1.
+  - `npm run lint` y `npm run build` pasan; `/` permanece estática (`○`). Logo 608×626, dimensiones render conservan la proporción. Navegación muestra «Entrar» sin sesión y «Mis mazos»/«Cerrar sesión» con sesión.
+  - Sin fuentes antiguas ni usos de colores predeterminados en `app`, `components` o `lib`; `.env*` está ignorado y solo `.env.example` está versionado.
+- Correcciones: eliminados los cinco SVG de plantilla que no tenían referencias en la aplicación.
+- Resultado iteración 3: pendiente de re-testing.
+
+## Ronda de rediseño ArcaneStack — Tarea 1, iteración 4
+
+- Fallos de testing (RECHAZADO):
+  - [Solicitud del usuario] `app/page.tsx:54` y `components/decks/deck-card-controls.tsx:26`: `border-line/80` contrasta 2,88:1 con parchment, por debajo de 3:1.
+  - [Solicitud del usuario] `app/dashboard/page.tsx:68` y `app/dashboard/decks/[id]/page.tsx:63`: `border-forest/35` contrasta 1,74:1 con parchment.
+  - [Solicitud del usuario] `app/dashboard/decks/[id]/page.tsx:40,64`: `border-gilt/70` contrasta 2,46:1.
+  - [Solicitud del usuario] `components/decks/deck-card-controls.tsx:46`: `border-forest/40` contrasta 1,90:1.
+  - [Solicitud del usuario] `app/dashboard/decks/[id]/page.tsx:74`: `border-red-900/25` contrasta aproximadamente 1,58:1.
+- Verificaciones adicionales: lint/build pasan; `/` permanece estática; logo 608×626 con proporción intacta; no se encontraron fuentes antiguas ni colores hex sueltos fuera de globals; `.env*` ignorado salvo `.env.example`.
+- Correcciones: sustituida cada opacidad de borde por el token sólido existente (`border-line`, `border-forest`, `border-gilt`, `border-danger`).
+- Resultado iteración 4: RECHAZADO.
+- Iteración 5: aplicados todos los bordes sólidos con contraste suficiente.
+- Fallos de testing (RECHAZADO): [Solicitud del usuario] `app/dashboard/decks/[id]/loading.tsx:16` conserva `border-gilt/70` (contraste ≈2,46:1 sobre parchment). No aprobaré hasta que ese borde también se vuelva opaco.
+- Correcciones: sustituido `border-gilt/70` por el token opaco `border-gilt` en el esqueleto de carga del detalle.
+- Resultado iteración 5: RECHAZADO.
+- Iteración 6: corregido el último borde semitransparente detectado.
+- Fallos de testing: ninguno.
+- Correcciones: opacidad eliminada en el borde del esqueleto de carga del detalle mediante el token sólido `border-gilt`.
+- Contrastes verificados por testing: night/parchment 13,26:1; plum/parchment 6,65:1; violet/parchment 3,97:1; lilac/night 5,98:1; peach/night 10,11:1; ink-muted/parchment 6,99:1; danger/parchment 9,45:1; danger-hover/parchment 12,32:1.
+- Verificaciones: `npm run lint` y `npm run build` pasan; `/` es estática; logo 608×626 con proporción preservada; grep de fuentes antiguas, hex fuera de globals y bordes opacos pasa; `.env*` ignorado y solo `.env.example` versionado.
+- Resultado iteración 6: APROBADO.

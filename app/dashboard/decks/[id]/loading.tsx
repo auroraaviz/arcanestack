@@ -13,7 +13,7 @@ export default function DeckLoading() {
             <div className="mt-3 h-12 w-[min(42rem,100%)] rounded bg-line sm:h-14" />
             <div className="mt-5 h-8 w-36 rounded-full border border-line bg-paper" />
           </header>
-          <div className="mt-7 max-w-3xl border-l-2 border-gilt/70 bg-paper px-5 py-4 sm:px-7">
+          <div className="mt-7 max-w-3xl border-l-2 border-gilt bg-paper px-5 py-4 sm:px-7">
             <div className="h-6 w-36 rounded bg-line" />
             <div className="mt-3 h-4 w-[min(40rem,100%)] rounded bg-line" />
           </div>

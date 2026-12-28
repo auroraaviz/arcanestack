@@ -51,7 +51,7 @@ export default function Home() {
         </section>
         <aside aria-hidden="true" className="mx-auto w-full max-w-sm lg:ml-auto">
           <div className="rotate-1 border border-line bg-paper p-3 shadow-[0_24px_70px_-45px_rgb(32_47_40_/_45%)] sm:p-5">
-            <div className="relative flex min-h-[19rem] flex-col justify-between overflow-hidden border border-line/80 p-6 sm:min-h-[25rem] sm:p-8">
+            <div className="relative flex min-h-[19rem] flex-col justify-between overflow-hidden border border-line p-6 sm:min-h-[25rem] sm:p-8">
               <div className="absolute inset-0 opacity-40" style={{ backgroundImage: "radial-gradient(circle at center, transparent 0 22%, rgb(168 139 88 / 13%) 22.2% 22.5%, transparent 22.7% 42%, rgb(168 139 88 / 10%) 42.2% 42.5%, transparent 42.7%)" }} />
               <div className="relative flex items-start justify-between">
                 <span className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-ink-muted">Vol. I</span>

@@ -23,7 +23,7 @@ export function DeckCardControls({
   const quantityId = `deck-card-quantity-${card.id}`;
 
   return (
-    <div className="mt-4 space-y-3 border-t border-line/80 pt-3">
+    <div className="mt-4 space-y-3 border-t border-line pt-3">
       <form action={changeFormAction} className="flex flex-wrap items-end gap-2">
         <div>
           <label htmlFor={quantityId} className="mb-1 block text-xs font-semibold text-ink">
@@ -43,7 +43,7 @@ export function DeckCardControls({
         <button
           type="submit"
           disabled={isChanging}
-          className="inline-flex min-h-10 items-center justify-center rounded-md border border-forest/40 px-3 py-2 text-sm font-semibold text-forest-deep transition-colors hover:bg-page focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest disabled:cursor-wait disabled:opacity-70"
+          className="inline-flex min-h-10 items-center justify-center rounded-md border border-forest px-3 py-2 text-sm font-semibold text-forest-deep transition-colors hover:bg-page focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest disabled:cursor-wait disabled:opacity-70"
         >
           {isChanging ? "Guardando…" : "Cambiar cantidad"}
         </button>

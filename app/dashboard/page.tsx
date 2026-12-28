@@ -65,7 +65,7 @@ export default async function DashboardPage() {
                           {deck.name}
                         </Link>
                       </h3>
-                      <span className="inline-flex items-center border border-forest/35 px-2.5 py-1 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-forest-deep">
+                      <span className="inline-flex items-center border border-forest px-2.5 py-1 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-forest-deep">
                         {deck.format}
                       </span>
                     </div>

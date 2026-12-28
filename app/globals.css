@@ -2,57 +2,68 @@
 
 :root {
   color-scheme: light;
-  --page: #F0EEE8;
-  --paper: #F8F6F0;
-  --forest: #344D40;
-  --forest-deep: #202F28;
-  --ink: #242522;
-  --ink-muted: #66655F;
-  --gilt: #A88B58;
-  --line: #D8D1C3;
+  --night: #2C2153;
+  --plum: #7C3F82;
+  --violet: #8B6BB2;
+  --lilac: #B99AD7;
+  --peach: #FFCF9C;
+  --parchment: #FFF3E6;
+  --ink-muted: #5B4B7D;
   --danger: #70263D;
   --danger-hover: #541A2B;
+
+  /* Compatibility aliases keep existing screens on the new palette. */
+  --page: var(--parchment);
+  --paper: var(--parchment);
+  --forest: var(--plum);
+  --forest-deep: var(--night);
+  --ink: var(--night);
+  --gilt: var(--violet);
+  --line: var(--violet);
   --font-editorial: var(--font-cormorant);
-  --font-ui: var(--font-dm-sans);
-  --font-data: var(--font-ibm-mono);
+  --font-ui: var(--font-inter);
+  --font-data: var(--font-inter);
 }
 
 @theme inline {
+  --color-night: var(--night);
+  --color-plum: var(--plum);
+  --color-violet: var(--violet);
+  --color-lilac: var(--lilac);
+  --color-peach: var(--peach);
+  --color-parchment: var(--parchment);
+  --color-ink-muted: var(--ink-muted);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
   --color-page: var(--page);
   --color-paper: var(--paper);
   --color-forest: var(--forest);
   --color-forest-deep: var(--forest-deep);
   --color-ink: var(--ink);
-  --color-ink-muted: var(--ink-muted);
   --color-gilt: var(--gilt);
   --color-line: var(--line);
-  --color-danger: var(--danger);
-  --color-danger-hover: var(--danger-hover);
   --font-serif: var(--font-editorial);
   --font-sans: var(--font-ui);
   --font-mono: var(--font-data);
 }
 
 html {
-  background: var(--page);
+  background: var(--parchment);
 }
 
 body {
   min-height: 100vh;
-  background-color: var(--page);
-  background-image:
-    radial-gradient(ellipse at 15% 10%, rgb(255 255 255 / 36%), transparent 34rem),
-    repeating-linear-gradient(0deg, rgb(36 37 34 / 1.2%) 0, rgb(36 37 34 / 1.2%) 1px, transparent 1px, transparent 5px);
-  color: var(--ink);
-  font-family: var(--font-ui), sans-serif;
+  background: var(--parchment);
+  color: var(--night);
+  font-family: var(--font-inter), sans-serif;
 }
 
 ::selection {
-  background: rgb(52 77 64 / 18%);
-  color: var(--forest-deep);
+  background: color-mix(in srgb, var(--violet) 24%, transparent);
+  color: var(--night);
 }
 
 :focus-visible {
-  outline: 2px solid var(--forest);
+  outline: 2px solid var(--violet);
   outline-offset: 3px;
 }
