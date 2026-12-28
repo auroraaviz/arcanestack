@@ -233,3 +233,10 @@
 - Contrastes verificados por testing: night/parchment 13,26:1; plum/parchment 6,65:1; violet/parchment 3,97:1; lilac/night 5,98:1; peach/night 10,11:1; ink-muted/parchment 6,99:1; danger/parchment 9,45:1; danger-hover/parchment 12,32:1.
 - Verificaciones: `npm run lint` y `npm run build` pasan; `/` es estática; logo 608×626 con proporción preservada; grep de fuentes antiguas, hex fuera de globals y bordes opacos pasa; `.env*` ignorado y solo `.env.example` versionado.
 - Resultado iteración 6: APROBADO.
+## Ronda de rediseño ArcaneStack — Tarea 2, iteración 1
+
+- Implementación: renovada app/page.tsx con escena SVG de paisaje, marca en Cinzel Decorative, titular “Tu mazo, listo para jugar”, texto de presentación, CTA de creación, abanico de tres cartas CSS sobre borde rasgado y sección “Tu mesa de juego” con tres pilas etiquetadas “Mazos de ejemplo”. Se mantiene estática y se omite la frase prohibida.
+- Fallos de testing: ninguno.
+- Correcciones: no aplican.
+- Verificaciones: npm run lint y npm run build pasan; / permanece estática. No hay script test configurado.
+- Veredicto literal de testing: APROBADO.
