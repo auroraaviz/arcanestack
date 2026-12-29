@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DeleteDeckForm } from "@/components/decks/delete-deck-form";
 
 export type HomeDeck = { id: string; name: string; format: string };
 
@@ -14,6 +15,10 @@ export default function DeckPile({ id, name, format }: HomeDeck) {
         <h3 className="mt-4 font-[family-name:var(--font-cormorant)] text-2xl font-bold text-night">{name}</h3>
         <span className="mt-2 inline-flex rounded-full bg-night px-3 py-1 text-xs font-semibold capitalize text-parchment sm:text-sm">{format}</span>
       </Link>
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+        <Link href={`/dashboard/decks/${id}/edit`} className="inline-flex min-h-10 items-center px-3 text-sm font-semibold text-night underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet">Editar</Link>
+        <DeleteDeckForm deckId={id} />
+      </div>
     </article>
   );
 }

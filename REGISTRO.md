@@ -244,6 +244,15 @@
 ## Ronda de rediseño ArcaneStack — Tarea 3, iteración 1
 
 - Implementación: extraído el hero a `components/home/hero.tsx`, con CTA configurable y reutilización en `/dashboard`. Añadidos `DeckPile` y `TableSection`; la portada pasa un array vacío y presenta estado vacío sin datos de muestra. La cabecera global usa fondo night y controles crema/lilac. El abanico usa `z-40` sobre el borde rasgado `z-30`, con margen inferior de 32 px y separación entre cartas laterales y central.
-- Fallos de testing: pendientes.
-- Correcciones: pendientes del veredicto.
-- Resultado iteración 1: pendiente de testing.
+- Fallos de testing: ninguno.
+- Correcciones: no aplican.
+- Verificaciones: `npm run lint` y `npm run build` pasan. Testing confirmó sesión/conexión, datos reales en `TableSection`, CTA de estado vacío, accesos a detalle/edición/borrado y ausencia de validez/totales.
+- Veredicto literal de testing: APROBADO.
+
+## Ronda de rediseño ArcaneStack — Tarea 4, iteración 1
+
+- Implementación: dashboard reutiliza `TableSection` con mazos reales mapeados a `{ id, name, format }`. Cada pila conserva acceso a detalle, edición y el formulario de borrado existente. El estado vacío muestra “Aquí aparecerán tus mazos” y el CTA “Crear mi primer mazo” hacia la creación. Se mantienen `connection()`, comprobación de sesión y estado de error.
+- Fallos de testing: ninguno.
+- Correcciones: no aplican.
+- Verificaciones: lint/build pasan; el revisor confirmó sesión y conexión, mazos reales en `TableSection`, CTA de estado vacío, accesos a detalle/edición/borrado y ausencia de validez/totales.
+- Veredicto literal de testing: APROBADO.
