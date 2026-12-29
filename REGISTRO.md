@@ -240,3 +240,10 @@
 - Correcciones: no aplican.
 - Verificaciones: npm run lint y npm run build pasan; / permanece estática. No hay script test configurado.
 - Veredicto literal de testing: APROBADO.
+
+## Ronda de rediseño ArcaneStack — Tarea 3, iteración 1
+
+- Implementación: extraído el hero a `components/home/hero.tsx`, con CTA configurable y reutilización en `/dashboard`. Añadidos `DeckPile` y `TableSection`; la portada pasa un array vacío y presenta estado vacío sin datos de muestra. La cabecera global usa fondo night y controles crema/lilac. El abanico usa `z-40` sobre el borde rasgado `z-30`, con margen inferior de 32 px y separación entre cartas laterales y central.
+- Fallos de testing: pendientes.
+- Correcciones: pendientes del veredicto.
+- Resultado iteración 1: pendiente de testing.

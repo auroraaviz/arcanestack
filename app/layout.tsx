@@ -33,9 +33,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es" className={`${brand.variable} ${editorial.variable} ${interfaceFont.variable} h-full antialiased`}>
       <body className="flex min-h-screen flex-col">
-        <header className="border-b border-violet bg-parchment">
+        <header className="border-b border-lilac bg-night text-parchment">
           <nav aria-label="Navegación principal" className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-2 sm:px-8 sm:py-3 lg:px-12">
-            <Link href="/" className="group inline-flex min-h-14 items-center gap-2 text-night focus-visible:rounded-sm sm:min-h-[88px] sm:gap-3">
+            <Link href="/" className="group inline-flex min-h-14 items-center gap-2 text-parchment focus-visible:rounded-sm sm:min-h-[88px] sm:gap-3">
               <Image
                 src="/arcanestack-logo.png"
                 alt=""

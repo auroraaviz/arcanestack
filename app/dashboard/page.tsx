@@ -4,6 +4,7 @@ import Link from "next/link";
 import { listDecks, type Deck } from "@/lib/data/decks";
 import { getCurrentUser } from "@/lib/supabase/auth";
 import { DeleteDeckForm } from "@/components/decks/delete-deck-form";
+import Hero from "@/components/home/hero";
 
 export const instant = false;
 
@@ -21,7 +22,9 @@ export default async function DashboardPage() {
   }
 
   return (
-    <main className="flex-1 bg-page px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
+    <main className="flex-1 bg-page">
+      <Hero actionHref="/dashboard/decks/new" actionLabel="Crear mazo" />
+      <div className="px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
       <section className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col justify-between gap-6 border-b border-line pb-8 sm:flex-row sm:items-end">
           <div>
@@ -94,6 +97,7 @@ export default async function DashboardPage() {
           )}
         </section>
       </section>
+      </div>
     </main>
   );
 }
