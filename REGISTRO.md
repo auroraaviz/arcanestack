@@ -249,6 +249,23 @@
 - Verificaciones: `npm run lint` y `npm run build` pasan. Testing confirmó sesión/conexión, datos reales en `TableSection`, CTA de estado vacío, accesos a detalle/edición/borrado y ausencia de validez/totales.
 - Veredicto literal de testing: APROBADO.
 
+## Ronda de rediseño ArcaneStack — formularios de autenticación
+
+### Iteración 1
+
+- Implementación: renovado `components/auth/auth-form.tsx` para `/login` y `/register` con fondo night degradado, círculo arcano SVG decorativo, tarjeta centrada con marca, títulos Cormorant, campos con iconos SVG, labels y placeholders de alto contraste, botón peach y enlaces cruzados solicitados. Añadido control accesible para mostrar/ocultar contraseña y avisos de error con icono y texto. Se mantienen `signIn` y `signUp` y los dos campos existentes.
+- Fallos de testing (RECHAZADO): el subtítulo aparecía antes del título; el encabezado del registro duplicaba el de la tarea anterior.
+- Correcciones: se aplicarán en la iteración 2.
+- Resultado iteración 1: RECHAZADO.
+
+### Iteración 2
+
+- Correcciones: colocado el título antes del subtítulo y cambiado el encabezado a «formularios de autenticación» para identificar esta tarea sin duplicar la anterior.
+- Fallos de testing: ninguno.
+- Validación: `npm run lint`, `npm run build` y `git diff --check` finalizaron sin errores. No hay script `test` configurado.
+- Veredicto literal de testing: APROBADO.
+- Resultado iteración 2: APROBADO.
+
 ## Ronda de rediseño ArcaneStack — Tarea 4, iteración 1
 
 - Implementación: dashboard reutiliza `TableSection` con mazos reales mapeados a `{ id, name, format }`. Cada pila conserva acceso a detalle, edición y el formulario de borrado existente. El estado vacío muestra “Aquí aparecerán tus mazos” y el CTA “Crear mi primer mazo” hacia la creación. Se mantienen `connection()`, comprobación de sesión y estado de error.
