@@ -251,6 +251,17 @@
 
 ## Ronda de rediseño ArcaneStack — formularios de autenticación
 
+### Iteración 1 (restyle solicitado en rama rediseno)
+
+- Tarea: actualizar el aspecto visual de `/login` y `/register` y del formulario compartido, conservando las acciones y atributos funcionales.
+- Cambios: tarjeta oscura centrada, marca, fondo degradado y círculo SVG decorativo; estilos de campos, ayuda accesible de contraseña, toggle de visibilidad, CTA, avisos y enlaces cruzados. Añadidos `--night-raised`, `--night-sunken` y `--danger-soft` en `app/globals.css`.
+- Fallos de testing: ninguno.
+- Correcciones: no aplican.
+- Contrastes calculados: parchment/raised 11.06:1; lilac/raised 4.99:1; lilac/sunken 6.84:1; danger-soft/sunken 9.84:1; parchment/sunken 15.16:1; night/peach 10.11:1; peach/raised 8.43:1; violet/sunken (borde de campo) 3.82:1.
+- Verificaciones: `npm run lint` y `npm run build` pasan; grep sin hex sueltos ni `font-mono`; no hay script `test` configurado.
+- Veredicto literal de testing: APROBADO.
+- Resultado iteración 1: APROBADO.
+
 ### Iteración 1
 
 - Implementación: renovado `components/auth/auth-form.tsx` para `/login` y `/register` con fondo night degradado, círculo arcano SVG decorativo, tarjeta centrada con marca, títulos Cormorant, campos con iconos SVG, labels y placeholders de alto contraste, botón peach y enlaces cruzados solicitados. Añadido control accesible para mostrar/ocultar contraseña y avisos de error con icono y texto. Se mantienen `signIn` y `signUp` y los dos campos existentes.

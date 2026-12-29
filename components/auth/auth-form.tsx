@@ -9,7 +9,7 @@ import { signIn, signUp, type AuthFormState } from "@/lib/supabase/auth-actions"
 function SubmitButton({ registering }: { registering: boolean }) {
   const { pending } = useFormStatus();
   return (
-    <button className="min-h-12 w-full rounded-sm bg-peach px-4 py-3 font-semibold text-night transition-colors hover:bg-parchment focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lilac disabled:cursor-wait disabled:opacity-60" disabled={pending}>
+    <button className="min-h-12 w-full rounded-xl bg-peach px-4 py-3 font-semibold text-night transition-colors hover:bg-parchment focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-peach disabled:cursor-wait disabled:opacity-60" disabled={pending}>
       {pending ? "Un momento…" : registering ? "Crear cuenta" : "Iniciar sesión"}
     </button>
   );
@@ -35,13 +35,20 @@ function FieldIcon({ kind }: { kind: "email" | "password" }) {
 }
 
 function PasswordToggle({ visible, onToggle }: { visible: boolean; onToggle: () => void }) {
-  const label = visible ? "Ocultar contraseña" : "Mostrar contraseña";
-  return <button type="button" aria-label={label} aria-pressed={visible} onClick={onToggle} className="rounded-sm px-1 text-xs font-semibold text-lilac underline underline-offset-4 hover:text-parchment focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lilac">{visible ? "Ocultar" : "Mostrar"}</button>;
+  return (
+    <button type="button" aria-label={visible ? "Ocultar contraseña" : "Mostrar contraseña"} aria-pressed={visible} onClick={onToggle} className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-lilac hover:text-parchment focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-peach">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" strokeWidth="1.7" /><circle cx="12" cy="12" r="2.5" stroke="currentColor" strokeWidth="1.7" />{visible && <path d="m4 4 16 16" stroke="currentColor" strokeWidth="1.7" />}</svg>
+    </button>
+  );
+}
+
+function NoticeIcon() {
+  return <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="mt-0.5 h-5 w-5 shrink-0"><circle cx="10" cy="10" r="8" stroke="currentColor" strokeWidth="1.5" /><path d="M10 5.5v5m0 3v.1" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>;
 }
 
 function FormNotice({ error, message }: AuthFormState) {
-  if (error) return <p role="alert" className="flex gap-2 border border-[#E6A7B4] bg-[#48263F] p-3 text-sm text-parchment"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="mt-0.5 h-5 w-5 shrink-0"><circle cx="10" cy="10" r="8" stroke="currentColor" strokeWidth="1.5" /><path d="M10 5.5v5m0 3v.1" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg><span>{error}</span></p>;
-  if (message) return <p role="status" className="border border-lilac p-3 text-sm text-parchment">{message}</p>;
+  if (error) return <p role="alert" className="flex gap-2 rounded-xl border border-danger-soft bg-night-sunken p-3 text-sm text-danger-soft"><NoticeIcon /><span>{error}</span></p>;
+  if (message) return <p role="status" className="flex gap-2 rounded-xl border border-violet bg-night-sunken p-3 text-sm text-parchment"><NoticeIcon /><span>{message}</span></p>;
   return null;
 }
 
@@ -50,42 +57,46 @@ export function AuthForm({ registering }: { registering: boolean }) {
   const [state, formAction] = useActionState<AuthFormState, FormData>(action, {});
   const [passwordVisible, setPasswordVisible] = useState(false);
   const title = registering ? "Crea tu grimorio" : "Bienvenido de nuevo";
+  const subtitle = registering ? "Únete para construir, consultar y analizar tus mazos." : "Tu mazo te espera";
 
   return (
-    <main className="fixed inset-0 z-50 flex min-h-screen items-center justify-center overflow-y-auto bg-[radial-gradient(ellipse_at_top,#49366F_0%,#2C2153_48%,#21183F_100%)] px-4 py-8 text-parchment sm:px-8">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_top,var(--night-raised)_0%,var(--night)_55%,var(--night-sunken)_100%)] px-4 py-8 text-parchment sm:px-8">
       <ArcaneBackdrop />
-      <section className="relative my-auto w-full max-w-md rounded-sm border-2 border-violet bg-night/95 p-6 shadow-[0_24px_90px_rgba(14,9,30,0.5)] sm:p-9">
-        <Link href="/" className="mx-auto flex w-fit items-center gap-2 text-parchment focus-visible:rounded-sm">
+      <section className="relative my-auto w-full max-w-md rounded-2xl border border-violet bg-night-raised p-6 shadow-[0_24px_90px_rgba(14,9,30,0.5)] sm:p-9">
+        <Link href="/" aria-label="ArcaneStack, inicio" className="mx-auto flex w-fit items-center gap-2 text-parchment focus-visible:rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-peach">
           <Image src="/arcanestack-logo.png" alt="" width={608} height={626} priority className="h-12 w-auto object-contain" />
           <span className="font-[family-name:var(--font-cinzel-decorative)] text-lg font-bold tracking-tight sm:text-xl">ArcaneStack</span>
         </Link>
-        <h1 className="mt-6 text-center font-serif text-4xl font-semibold leading-tight text-parchment sm:text-5xl">{title}</h1>
-        <p className="mt-1 text-center text-sm leading-6 text-lilac">Organiza tus mazos y vuelve a la partida.</p>
+        <h1 className="mt-6 text-center font-serif text-[clamp(2rem,5vw,2.5rem)] font-bold leading-tight text-parchment">{title}</h1>
+        <p className="mt-2 text-center text-sm leading-6 text-lilac">{subtitle}</p>
         <form action={formAction} className="mt-7 space-y-5 border-t border-violet pt-6">
           <div>
             <label htmlFor="email" className="mb-2 block text-sm font-semibold text-parchment">Correo electrónico</label>
-            <div className="flex min-h-12 items-center gap-3 rounded-sm border border-violet bg-[#21183F] px-3 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-lilac">
+            <div className="flex h-12 items-center gap-3 rounded-xl border border-violet bg-night-sunken px-3 focus-within:ring-2 focus-within:ring-peach focus-within:ring-offset-2 focus-within:ring-offset-night-raised">
               <FieldIcon kind="email" />
-              <input id="email" name="email" type="email" autoComplete="email" required placeholder="tu@correo.com" className="min-w-0 flex-1 bg-transparent py-3 text-parchment outline-none placeholder:text-lilac" />
+              <input id="email" name="email" type="email" autoComplete="email" required placeholder="tu@correo.com" className="h-full min-w-0 flex-1 bg-transparent text-parchment outline-none placeholder:text-lilac" />
             </div>
           </div>
           <div>
-            <label htmlFor="password" className="mb-2 block text-sm font-semibold text-parchment">Contraseña <span className="font-normal text-lilac">(mínimo 8 caracteres)</span></label>
-            <div className="flex min-h-12 items-center gap-3 rounded-sm border border-violet bg-[#21183F] px-3 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-lilac">
+            <label htmlFor="password" className="mb-2 block text-sm font-semibold text-parchment">Contraseña</label>
+            <div className="flex h-12 items-center gap-3 rounded-xl border border-violet bg-night-sunken px-3 focus-within:ring-2 focus-within:ring-peach focus-within:ring-offset-2 focus-within:ring-offset-night-raised">
               <FieldIcon kind="password" />
-              <input id="password" name="password" type={passwordVisible ? "text" : "password"} autoComplete={registering ? "new-password" : "current-password"} minLength={8} required placeholder="••••••••" className="min-w-0 flex-1 bg-transparent py-3 text-parchment outline-none placeholder:text-lilac" />
+              <input id="password" name="password" type={passwordVisible ? "text" : "password"} autoComplete={registering ? "new-password" : "current-password"} minLength={8} required aria-describedby="password-help" placeholder="••••••••" className="h-full min-w-0 flex-1 bg-transparent text-parchment outline-none placeholder:text-lilac" />
               <PasswordToggle visible={passwordVisible} onToggle={() => setPasswordVisible((visible) => !visible)} />
             </div>
+            <p id="password-help" className="mt-2 text-xs text-lilac">Mínimo 8 caracteres</p>
           </div>
           <FormNotice error={state.error} message={state.message} />
           <SubmitButton registering={registering} />
         </form>
-        <p className="mt-6 text-center text-sm leading-6 text-lilac">
-          {registering ? "¿Ya tienes cuenta? " : "¿No tienes cuenta? "}
-          <Link className="font-semibold text-parchment underline underline-offset-4 hover:text-peach focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lilac" href={registering ? "/login" : "/register"}>
-            {registering ? "Inicia sesión" : "Regístrate gratis"}
-          </Link>
-        </p>
+        <div className="mt-6 border-t border-violet pt-5">
+          <p className="text-center text-sm leading-6 text-lilac">
+            {registering ? "¿Ya tienes cuenta? " : "¿No tienes cuenta? "}
+            <Link className="font-semibold text-parchment underline underline-offset-4 hover:text-peach focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-peach" href={registering ? "/login" : "/register"}>
+              {registering ? "Inicia sesión" : "Regístrate"}
+            </Link>
+          </p>
+        </div>
       </section>
     </main>
   );

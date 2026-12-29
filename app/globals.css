@@ -11,6 +11,9 @@
   --ink-muted: #5B4B7D;
   --danger: #70263D;
   --danger-hover: #541A2B;
+  --night-raised: #3B2D62;
+  --night-sunken: #21183F;
+  --danger-soft: #FFB3C1;
 
   /* Compatibility aliases keep existing screens on the new palette. */
   --page: var(--parchment);
@@ -35,6 +38,9 @@
   --color-ink-muted: var(--ink-muted);
   --color-danger: var(--danger);
   --color-danger-hover: var(--danger-hover);
+  --color-night-raised: var(--night-raised);
+  --color-night-sunken: var(--night-sunken);
+  --color-danger-soft: var(--danger-soft);
   --color-page: var(--page);
   --color-paper: var(--paper);
   --color-forest: var(--forest);
