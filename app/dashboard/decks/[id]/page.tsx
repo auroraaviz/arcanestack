@@ -37,7 +37,7 @@ export default async function DeckDetailPage({ params }: PageProps<"/dashboard/d
             <span aria-hidden="true" className="text-gilt"><svg viewBox="0 0 16 16" fill="none" className="h-3 w-3"><path d="M8 1.5 14.5 8 8 14.5 1.5 8 8 1.5Z" stroke="currentColor" strokeWidth="1"/></svg></span> Formato: {deck.format}
           </p>
         </header>
-        <section aria-labelledby="description-heading" className="mt-7 max-w-3xl border-l-2 border-gilt/70 bg-paper px-5 py-4 sm:px-7">
+        <section aria-labelledby="description-heading" className="mt-7 max-w-3xl border-l-2 border-gilt bg-paper px-5 py-4 sm:px-7">
           <h2 id="description-heading" className="font-serif text-xl font-semibold text-forest-deep">Descripción</h2>
           <p className="mt-3 whitespace-pre-wrap leading-7 text-ink-muted">{deck.description || "Sin descripción."}</p>
         </section>
@@ -60,8 +60,8 @@ export default async function DeckDetailPage({ params }: PageProps<"/dashboard/d
               aria-live="polite"
               className={`mb-5 flex items-start gap-3 border p-4 ${
                 deckValidity.isValid
-                  ? "border-forest/35 bg-paper text-forest-deep"
-                  : "border-gilt/70 bg-paper text-ink"
+                  ? "border-forest bg-paper text-forest-deep"
+                  : "border-gilt bg-paper text-ink"
               }`}
             >
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="mt-0.5 h-5 w-5 shrink-0 text-forest">
@@ -71,7 +71,7 @@ export default async function DeckDetailPage({ params }: PageProps<"/dashboard/d
             </p>
           ) : null}
           {cardsLoadError ? (
-            <div role="alert" className="mt-5 border border-red-900/25 bg-paper p-6 text-ink">
+            <div role="alert" className="mt-5 border border-danger bg-paper p-6 text-ink">
               <p>No se pudieron cargar las cartas de este mazo.</p>
               <p role="status" className="mt-2 text-ink-muted">
                 No se puede calcular la validez del mazo sin sus cartas.
